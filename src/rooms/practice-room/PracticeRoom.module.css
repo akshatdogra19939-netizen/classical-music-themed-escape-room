@@ -1,4 +1,6 @@
 .practiceRoom {
+  --room-chrome: 84px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -10,14 +12,21 @@
   min-height: 100vh;
 }
 
-/* 84px = the 44px header + the 8px gap + 32px of page padding. */
+.withSaveWarning {
+  --room-chrome: 120px;
+}
+
+/* 
+  84px = 44px header + 8px gap + 32px page padding.
+  120px = 84px + 28px save warning + 8px gap.
+*/
 .roomContainer {
   position: relative;
   display: inline-block;
-  width: min(100%, calc(100dvh - 84px));
+  width: min(100%, calc(100dvh - var(--room-chrome)));
   aspect-ratio: 1 / 1;
   max-width: 100%;
-  max-height: calc(100dvh - 84px);
+  max-height: calc(100dvh - var(--room-chrome));
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
