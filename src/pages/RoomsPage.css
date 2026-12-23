@@ -5,6 +5,57 @@
   padding: var(--space-5) 0;
 }
 
+.rooms-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+}
+
+.reset-progress-button,
+.reset-confirmation button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid #d8ad80;
+  border-radius: var(--radius-sm);
+  background-color: #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+.reset-progress-button:focus-visible,
+.reset-confirmation button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.reset-confirmation {
+  position: fixed;
+  inset: 0;
+  width: 22rem;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: var(--space-3);
+  border: 1px solid #d8ad80;
+  border-radius: var(--radius-sm);
+  background-color: #242424;
+  color: #fff;
+  text-align: center;
+}
+
+.reset-confirmation::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.reset-confirmation-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
 .rooms-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));

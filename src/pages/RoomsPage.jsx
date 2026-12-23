@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import './RoomsPage.css'
 import rooms from '../data/rooms.js'
@@ -5,13 +6,84 @@ import { useGameProgress } from '../progress/useGameProgress'
 import SaveWarning from '../components/SaveWarning'
 
 function RoomsPage() {
-  const { canSave, isRoomUnlocked, isSolved } = useGameProgress()
+  const { canSave, isRoomUnlocked, isSolved, reset } = useGameProgress()
+  const [showConfirmation, setShowConfirmation] = useState(false)
+  const cancelButtonRef = useRef(null)
+  const resetButtonRef = useRef(null)
+  const confirmationRef = useRef(null)
+
+  const closeConfirmation = useCallback(() => {
+    confirmationRef.current?.close()
+    setShowConfirmation(false)
+    resetButtonRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    if (!showConfirmation) {
+      return
+    }
+
+    const dialog = confirmationRef.current
+    dialog.showModal()
+    cancelButtonRef.current?.focus()
+    return () => dialog.close()
+  }, [showConfirmation])
+
   const upNextRoom = rooms.find(
     (room) => isRoomUnlocked(room.id) && !(room.exit && isSolved(room.exit)),
   )
 
   return (
     <main className="rooms-grid-container">
+      <header className="rooms-page-header">
+        <button
+          type="button"
+          className="reset-progress-button"
+          ref={resetButtonRef}
+          aria-haspopup="dialog"
+          aria-expanded={showConfirmation}
+          aria-controls={showConfirmation ? 'reset-confirmation' : undefined}
+          onClick={() => setShowConfirmation(true)}
+        >
+          Reset progress
+        </button>
+        {showConfirmation ? (
+          <dialog
+            id="reset-confirmation"
+            className="reset-confirmation"
+            ref={confirmationRef}
+            aria-labelledby="reset-confirmation-title"
+            aria-describedby="reset-confirmation-description"
+            onCancel={(event) => {
+              event.preventDefault()
+              closeConfirmation()
+            }}
+          >
+            <p id="reset-confirmation-title">Are you sure?</p>
+            <p id="reset-confirmation-description">
+              This will clear all your progress.
+            </p>
+            <div className="reset-confirmation-actions">
+              <button
+                type="button"
+                onClick={() => {
+                  reset()
+                  closeConfirmation()
+                }}
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                ref={cancelButtonRef}
+                onClick={closeConfirmation}
+              >
+                Cancel
+              </button>
+            </div>
+          </dialog>
+        ) : null}
+      </header>
       <h1>Select a Room</h1>
       <SaveWarning canSave={canSave} />
       <div className="rooms-grid">
