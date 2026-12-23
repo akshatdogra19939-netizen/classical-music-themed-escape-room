@@ -18,6 +18,7 @@ function RoomsPage() {
         {rooms.map((room, index) => {
           const unlocked = isRoomUnlocked(room.id)
           const isUpNext = room.id === upNextRoom?.id
+          const escaped = room.exit ? isSolved(room.exit) : false
           const cardContent = (
             <>
               <div className="room-card-image">
@@ -33,12 +34,18 @@ function RoomsPage() {
               <p className="room-card-level">Level {index + 1}</p>
               <h2>{room.title}</h2>
               <p id={`${room.id}-description`}>{room.description}</p>
-              {unlocked ? (
-                <span className="enter-room-btn" aria-hidden="true">
-                  Click here to enter
+              {!unlocked ? (
+                <span className="enter-room-btn">
+                  Locked <span aria-hidden="true">🔒</span>
+                </span>
+              ) : escaped ? (
+                <span className="enter-room-btn">
+                  Escaped <span aria-hidden="true">✅</span>
                 </span>
               ) : (
-                <span className="enter-room-btn">Locked</span>
+                <span className="enter-room-btn">
+                  Enter <span aria-hidden="true">➔</span>
+                </span>
               )}
             </>
           )
@@ -51,14 +58,21 @@ function RoomsPage() {
               aria-label={
                 isUpNext
                   ? `Enter ${room.title}, Up next`
-                  : `Enter ${room.title}`
+                  : escaped
+                    ? `${room.title}, Escaped`
+                    : `Enter ${room.title}`
               }
               aria-describedby={`${room.id}-description`}
             >
               {cardContent}
             </Link>
           ) : (
-            <div className="room-card room-card-locked" key={room.id}>
+            <div
+              className="room-card room-card-locked"
+              key={room.id}
+              role="group"
+              aria-label={`${room.title}, Locked`}
+            >
               {cardContent}
             </div>
           )
