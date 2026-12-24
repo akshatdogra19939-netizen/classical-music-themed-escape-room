@@ -15,7 +15,7 @@
       const params = new URLSearchParams(location.search)
       const redirect = params.get('__spa_redirect')
       if (
-        params.size === 1 &&
+        [...params].length === 1 &&
         redirect &&
         redirect.startsWith(location.pathname) &&
         location.pathname.endsWith('/')
