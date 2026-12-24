@@ -3,7 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+
     <title>Redirecting to Classical Music Escape Room</title>
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #1b1412;
+        color: #f8f1e3;
+      }
+
+      a {
+        color: #f0c08a;
+      }
+    </style>
+
     <script>
       /* GitHub Pages does not recognise React Router routes, so it serves
         this 404 page when someone refreshes or directly opens an app route.
@@ -20,12 +36,14 @@
           .join('/') + '/'
 
       const redirect = new URL(base, location.origin)
+
       // Store the original path, query string and hash so index.html
       // can restore the requested route before React Router loads.
       redirect.searchParams.set(
         '__spa_redirect',
         location.pathname + location.search + location.hash,
       )
+
       // Redirect to the application entry point.
       location.replace(redirect.href)
     </script>
