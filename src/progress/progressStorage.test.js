@@ -130,3 +130,33 @@ describe('saveSolvedPuzzleIds', () => {
     expect(saveSolvedPuzzleIds(['key-signature'], storage)).toBe(false)
   })
 })
+
+describe('saving across game versions', () => {
+  it('leaves a newer save untouched and reports that saving failed', () => {
+    const newerSave = savedProgress({ version: PROGRESS_VERSION + 1 })
+    const storage = createStorage(newerSave)
+
+    expect(saveSolvedPuzzleIds([], storage)).toBe(false)
+    expect(storage.getStored()).toBe(newerSave)
+  })
+
+  it('updates a save with the current version', () => {
+    const storage = createStorage(savedProgress())
+
+    expect(saveSolvedPuzzleIds(['piano-scales'], storage)).toBe(true)
+    expect(JSON.parse(storage.getStored())).toEqual({
+      version: PROGRESS_VERSION,
+      solvedPuzzleIds: ['piano-scales'],
+    })
+  })
+
+  it('replaces invalid JSON', () => {
+    const storage = createStorage('oops')
+
+    expect(saveSolvedPuzzleIds(['key-signature'], storage)).toBe(true)
+    expect(JSON.parse(storage.getStored())).toEqual({
+      version: PROGRESS_VERSION,
+      solvedPuzzleIds: ['key-signature'],
+    })
+  })
+})
