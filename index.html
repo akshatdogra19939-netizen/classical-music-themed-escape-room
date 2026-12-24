@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#1b1412" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -15,7 +16,7 @@
       const params = new URLSearchParams(location.search)
       const redirect = params.get('__spa_redirect')
       if (
-        [...params].length === 1 &&
+        params.size === 1 &&
         redirect &&
         redirect.startsWith(location.pathname) &&
         location.pathname.endsWith('/')
