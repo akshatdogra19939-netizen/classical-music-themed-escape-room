@@ -36,6 +36,21 @@ export function loadSolvedPuzzleIds(storage) {
 export function saveSolvedPuzzleIds(solvedPuzzleIds, storage) {
   try {
     const store = storage ?? globalThis.localStorage
+    const saved = store.getItem(PROGRESS_STORAGE_KEY)
+    let parsed
+
+    try {
+      parsed = JSON.parse(saved)
+    } catch {
+      // Invalid JSON contains no progress we can preserve.
+    }
+
+    if (
+      typeof parsed?.version === 'number' &&
+      parsed.version > PROGRESS_VERSION
+    ) {
+      return false
+    }
 
     store.setItem(
       PROGRESS_STORAGE_KEY,
