@@ -26,3 +26,8 @@ Thank you to everyone who has helped build the Classical Music Themed Escape Roo
 22. [Yievu](https://github.com/Yievu)
 23. [Mahdere2](https://github.com/Mahdere2)
 24. [i-amdilip](https://github.com/i-amdilip)
+25. [meha7hak](https://github.com/meha7hak)
+26. [reetikasingh058](https://github.com/reetikasingh058)
+27. [singhrishika2150-spec](https://github.com/singhrishika2150-spec)
+28. [shivamchauhan2958](https://github.com/shivamchauhan2958)
+29. [NeonKern3l](https://github.com/NeonKern3l)
