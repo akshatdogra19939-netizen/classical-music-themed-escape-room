@@ -107,17 +107,15 @@ function RoomsPage() {
               <h2>{room.title}</h2>
               <p id={`${room.id}-description`}>{room.description}</p>
               {!unlocked ? (
-                <span className="enter-room-btn">
-                  Locked <span aria-hidden="true">🔒</span>
+                <span className="room-card-status">
+                  <span aria-hidden="true">🔒</span> Locked
                 </span>
               ) : escaped ? (
-                <span className="enter-room-btn">
-                  Escaped <span aria-hidden="true">✅</span>
+                <span className="room-card-status">
+                  <span aria-hidden="true">✓</span> Escaped
                 </span>
               ) : (
-                <span className="enter-room-btn">
-                  Enter <span aria-hidden="true">➔</span>
-                </span>
+                <span className="room-card-status">Enter →</span>
               )}
             </>
           )
